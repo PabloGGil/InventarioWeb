@@ -172,7 +172,7 @@
                          <button  class="btn-submit" id="add-btn">Agregar Plan</button>
                      <!-- </button>  -->
                     <div id="container-data">
-                        <!-- Los usuarios se cargarán aquí dinámicamente -->
+                        <!-- Los datos se cargarán aquí dinámicamente -->
                     </div>
                 </div>
             </section>

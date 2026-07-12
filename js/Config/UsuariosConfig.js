@@ -45,3 +45,4 @@ function calcularEdad(fechaNacimiento) {
     
     return edad;
 }
+

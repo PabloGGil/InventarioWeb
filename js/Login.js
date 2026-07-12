@@ -5,22 +5,6 @@ const btnLogin=document.getElementById('btn-login');
 const btnCambioPwd=document.getElementById('btn-cambio-passwd');
 const formCambioPasswd=document.getElementById('formCambioPasswd')==null?false:true;
 
-
-
-
-//  function MostrarMenuAdmin(estado ){
-//     const adminSubmenu = document.getElementById('admin-submenu');
-//     const menuAdmin = document.getElementById('menu-admin');
-//     if (adminSubmenu) {
-        
-//             adminSubmenu.display = 'none';
-//         }
-//     else {
-//         menuAdmin.innerHTML=`<li><a href="../Vista/AdminUsuario.php" id="nav-list">Usuarios</a></li>
-//                             <li><a href="../Vista/AdminEjercicios.php" id="nav-list">Ejercicios</a></li>
-//                             <li><a href="../Vista/AdminPlanes.php" id="nav-list">Planes</a></li>`
-//     }
-// }
 if(formCambioPasswd){
     btnCambioPwd.addEventListener('click',async function(e) {
         e.preventDefault();   

@@ -48,4 +48,10 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log("----- llamo a la inicializacion de usuario: " +path);
     initAdmin(usuarioConfig);
   }
+   if (path.includes('Entrenamiento')) {
+    // Para entidades simples, usar setupCrud directamente
+    console.log("-----  llamo a la inicializacion de rutina" +path);
+    initRutinaModule();
+    // setupCrud(planesConfig);
+  } 
  }); 

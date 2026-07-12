@@ -18,7 +18,7 @@ class UsuarioController{
     public function cambioPwd($dataUsuario){
          $usr=new Usuario();
  
-        $ret=$usr->CambioPassd(['passwd'=>$dataUsuario['password'],'usuario'=>$dataUsuario['usuario']]);
+        $ret=$usr->CambioPasswd(['passwd'=>$dataUsuario['password'],'usuario'=>$dataUsuario['usuario']]);
         if($ret->success){
             return $ret;
         }
@@ -32,6 +32,7 @@ class UsuarioController{
             
             $_SESSION['logueado']=true;
             $_SESSION['usuario']=$dataLogin['usuario'];
+            $_SESSION['idusr']=$ret->data[0]['id'];
             $_SESSION['login_time'] = time();
         
         // Forzar escritura de sesión

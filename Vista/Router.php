@@ -6,6 +6,7 @@ require_once $path_cli.'Controladores/UsuarioController.php';
 require_once $path_cli.'Controladores/EjercicioController.php';
 require_once $path_cli.'Controladores/PlanesController.php';
 require_once $path_cli.'Controladores/TestBD.php';
+require_once $path_cli.'Controladores/RutinaController.php';
 
 // Definimos el mapa de acciones
 $acciones = [
@@ -36,6 +37,11 @@ $acciones = [
      'Test'=>[
         'testdirecto' => [test::class, 'testdirecto'],
         'testClasebd' => [test::class, 'testClasebd'],
+       // 'PlanesUsuario'  => [UsuarioController::class, 'getPlanes']
+    ],
+     'AsignarRutina'=>[
+        'listarRutina' => [RutinaController::class, 'index'],
+        'crearRutina' => [RutinaController::class, 'crear'],
        // 'PlanesUsuario'  => [UsuarioController::class, 'getPlanes']
     ],
 ];

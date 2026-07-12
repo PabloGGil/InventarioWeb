@@ -44,9 +44,11 @@
         const controlador=servicio.split("/")[0];
         const accion=servicio.split("/")[1];
         let par="";
-        if(servicio.split("/").lenght >2){
-            const par=servicio.split("/")[2];
-            par="&$"+par;
+        
+        console.log (servicio.split("/").length);
+        if(servicio.split("/").length >2){
+            par="&"+servicio.split("/")[2];
+            // par="&"+par;
         }
         
         const parametros=`?controlador=${controlador}&accion=${accion}${par}`;

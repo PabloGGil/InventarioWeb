@@ -6,12 +6,13 @@ error_log("=== HEADER.PHP ===");
 error_log("Sesion actual: " . print_r($_SESSION, true));
 // echo $exito;
 if(isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin'){
-         echo json_encode($_SESSION['rol'] === 'admin');
+        //  echo json_encode($_SESSION['rol'] === 'admin');
 }
 
 $estaLogueado = isset($_SESSION['logueado']) && $_SESSION['logueado'] === true;
 $userRole = $_SESSION['rol'] ?? 'anonimo';
 $userName = $_SESSION['usuario'] ?? 'Invitado';
+$idUsr    = $_SESSION['idusr']??0;
 
 // Determinar qué mostrar en el menú
 $showAdminMenu = ($estaLogueado && $userRole === 'admin'); ?>
@@ -25,20 +26,22 @@ $showAdminMenu = ($estaLogueado && $userRole === 'admin'); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profe Joaco</title>
      
-    <!-- Font Awesome para íconos -->
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
+   
     <!-- Select2 para búsqueda avanzada -->
     <!-- <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" /> -->
-    
+    <link href="https://cdn.jsdelivr.net/npm/segoe-fonts@1.0.1/segoe-fonts.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/CrearPlan.css">
     <link rel="stylesheet" href="../css/estilosOptimizados.css">
+     <!-- Font Awesome para íconos -->
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
     <link rel="icon" type="image/x-icon" href="/favicon.png">
+    
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
 <?php $ruta = $_SERVER['REQUEST_URI'];
-if($ruta!="/index.php"):?>
+if($ruta=="/Vista/registro.php" || $ruta=="/Vista/Login.php" || $ruta=="/Vista/AdminPlanes.php" || $ruta=="/Vista/AsignarRutina.php"):?>
     <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    echo $ruta;
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" >
+    
 <?php endif; ?>
 
 </head>
@@ -79,7 +82,8 @@ if($ruta!="/index.php"):?>
                         <div class="avatar-circle default">
                             <i class="fas fa-user"></i>
                         </div>
-                        <span class="user-name">Mi Cuenta</span>
+                        <span id="user-name" class="user-name">Mi Cuenta</span>
+                        <!-- <span class="user-name">Mi cuenta</span> -->
                     <?php endif; ?>
                     <i class="fas fa-chevron-down"></i>
                 </div>
@@ -147,7 +151,7 @@ if($ruta!="/index.php"):?>
             <ul class="menu">
                 <li><a href="../index.php" >Inicio</a></li>
                 <li><a href="../Vista/actividades.php">Actividades</a></li>
-                <li><a href="../Vista/planesEntrenamiento.php">Planes de  Entrenamiento</a></li>
+                <li><a href="../Vista/Rutina.php">Rutina de Entrenamiento</a></li>
                 <li><a href="../Vista/registro.php">Registrate</a></li>
                 <li><a href="../Vista/login.php">Ingresar</a></li>
                 <li class="has-submenu ">

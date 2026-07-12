@@ -1,15 +1,9 @@
 <?php
-
-
-$handler = function (int $errno, string $errstr, ?string $errfile, ?int $errline) {
-     echo "Error: " . $errstr . "\n";
-};
-
-$x=set_error_handler($handler);
-var_dump($x); // NULL
-
-
-
-var_dump( $handler); // bool(true)
-
+$idUsr = 3;
 ?>
+<script>
+    let iduser = "<?php echo $idUsr; ?>";
+    console.log("ID User:", iduser);
+    console.log("Tipo:", typeof iduser);
+    console.log("¿Es literal PHP?", iduser === "<?php echo $idUsr; ?>");
+</script>

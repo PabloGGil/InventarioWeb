@@ -49,52 +49,52 @@ class Usuario{
     }
 
     function desencriptarCryptoJS($textoCifrado, $claveSecreta) {
-    // 1. Decodificar el texto cifrado que viene en Base64
-    $datosFormateados = base64_decode($textoCifrado);
-    
-    // Validar que los datos decodificados contengan el prefijo "Salted__" (8 bytes)
-    if (substr($datosFormateados, 0, 8) !== "Salted__") {
-        return false; // No es el formato esperado de CryptoJS
+        // 1. Decodificar el texto cifrado que viene en Base64
+        $datosFormateados = base64_decode($textoCifrado);
+        
+        // Validar que los datos decodificados contengan el prefijo "Salted__" (8 bytes)
+        if (substr($datosFormateados, 0, 8) !== "Salted__") {
+            return false; // No es el formato esperado de CryptoJS
+        }
+        
+        // 2. Extraer la sal (salt) de los bytes 8 al 16 (8 bytes)
+        $sal = substr($datosFormateados, 8, 8);
+        
+        // 3. Extraer el texto cifrado real (desde el byte 16 en adelante)
+        $bloqueCifrado = substr($datosFormateados, 16);
+        
+        // 4. Reconstruir la Clave (Key) y el Vector de Inicialización (IV)
+        // CryptoJS utiliza el método de derivación de clave EVP_BytesToKey (MD5 repetido)
+        $claveDerivada = '';
+        $datosPrevios = '';
+        
+        // Necesitamos generar suficiente material de clave para AES-256-CBC (32 bytes de clave + 16 bytes de IV = 48 bytes en total)
+        while (strlen($claveDerivada) < 48) {
+            $datosPrevios = md5($datosPrevios . $claveSecreta . $sal, true);
+            $claveDerivada .= $datosPrevios;
+        }
+        
+        // Separamos la clave y el IV derivados
+        $key = substr($claveDerivada, 0, 32);
+        $iv  = substr($claveDerivada, 32, 16);
+        
+        // 5. Desencriptar usando OpenSSL
+        // CryptoJS usa por defecto el método AES-256-CBC con relleno PKCS7 (OPENSSL_RAW_DATA)
+        $textoPlano = openssl_decrypt(
+            $bloqueCifrado, 
+            'aes-256-cbc', 
+            $key, 
+            OPENSSL_RAW_DATA, 
+            $iv
+        );
+        
+        return $textoPlano;
     }
-    
-    // 2. Extraer la sal (salt) de los bytes 8 al 16 (8 bytes)
-    $sal = substr($datosFormateados, 8, 8);
-    
-    // 3. Extraer el texto cifrado real (desde el byte 16 en adelante)
-    $bloqueCifrado = substr($datosFormateados, 16);
-    
-    // 4. Reconstruir la Clave (Key) y el Vector de Inicialización (IV)
-    // CryptoJS utiliza el método de derivación de clave EVP_BytesToKey (MD5 repetido)
-    $claveDerivada = '';
-    $datosPrevios = '';
-    
-    // Necesitamos generar suficiente material de clave para AES-256-CBC (32 bytes de clave + 16 bytes de IV = 48 bytes en total)
-    while (strlen($claveDerivada) < 48) {
-        $datosPrevios = md5($datosPrevios . $claveSecreta . $sal, true);
-        $claveDerivada .= $datosPrevios;
-    }
-    
-    // Separamos la clave y el IV derivados
-    $key = substr($claveDerivada, 0, 32);
-    $iv  = substr($claveDerivada, 32, 16);
-    
-    // 5. Desencriptar usando OpenSSL
-    // CryptoJS usa por defecto el método AES-256-CBC con relleno PKCS7 (OPENSSL_RAW_DATA)
-    $textoPlano = openssl_decrypt(
-        $bloqueCifrado, 
-        'aes-256-cbc', 
-        $key, 
-        OPENSSL_RAW_DATA, 
-        $iv
-    );
-    
-    return $textoPlano;
-}
 
     public function CambioPassd($data){
         try{
             $bd=new BD();
-            $querySQL="select * from {$this->tabla} where correo='{$data['usuario']}'";
+            $querySQL="select * from {$this->tabla} where id='{$data['idUsuario']}'";
             $rta=$bd->query($querySQL);
             if($rta->success){
                 $decryptedPassword = $this->desencriptarCryptoJS($data['passwd'],$this->secretKey);
@@ -182,5 +182,28 @@ class Usuario{
     public function getPlanes(){
 
     }
+    
+    public function CambioPasswd($data){
+        try{
+            $bd=new BD();
+            $querySQL="select * from {$this->tabla} where id='{$data['idUsuario']}'";
+            $rta=$bd->query($querySQL);
+            if($rta->success){
+                $decryptedPassword = $data['passwd'];
+                $passwordHash = password_hash($decryptedPassword, PASSWORD_DEFAULT);
+                $condicion['id']= $rta->data[0]['id'];
+                $datax['passwd']=$passwordHash;   
+                 
+                $resultado=$bd->Update($this->tabla,$datax,$condicion);
+            }
+            return  $resultado;
+        }catch(Exception $e){
+             return new Respuesta(false, null, "MODEL-ERROR", $e->getMessage());
+        }
+    }
 
 }
+// $data=['idUsuario'=>5,'passwd'=>'pp'];
+// $usuario= new Usuario();// password_hash("pp", PASSWORD_DEFAULT);
+// $rta=$usuario->ResetPasswd($data);
+// print_r($rta);

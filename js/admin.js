@@ -239,13 +239,40 @@ function iniciar() {
   /* -------------------------------------------
   Funciones AUXILIARES--------------------------
   -------------------------------------------*/
-    function resetForm() {
+  function resetForm() {
     formulario.reset();
     currentEditingId = null;
     tituloFormulario.textContent = `Agregar Nuevo ${entity}`;
     enviarBtn.textContent = `Agregar ${entity}`;
   }
 
+  async function cambioPWD($idusuario) {
+        window.location.href = '../Vista/cambiar-passwd.php'; 
+        const passwd=document.getElementById('passwd').value;
+        const repasswd = document.getElementById('re-passwd').value;
+        // const usuario=document.getElementById('user-name').textContent;
+        if(passwd!=repasswd){
+            alert("Las contraseñas no coinciden");
+            return;
+        }
+        // Encriptar antes de enviar
+        const secretKey = 'pp234';
+        const passwordEnc = CryptoJS.AES.encrypt(passwd, secretKey).toString();
+        const datos = {
+            idUsuario: idusuario,
+            password: passwordEnc,
+        };
+        const rta=await PostData(usuarioConfig.endpoints.cambioPWD,datos);
+        
+        if (rta.success) {
+            alert("cambio exitoso");
+            window.location.href = '../index.php';
+        }
+        else{
+            alert("No se pudo cambiar la contraseña");
+        }
+        window.location.href = '../index.php';
+    }
 
   function MostrarMensaje(texto,tipo = 'success'){
     containerError.classList.remove('hidden');
@@ -263,8 +290,7 @@ function iniciar() {
       } else if (section === 'list') {
           console.log("Mostrando lista");
           seccionFormulario.classList.add('hidden');
-          seccionLista.classList.remove('hidden');
-         
+          seccionLista.classList.remove('hidden');   
       }
   }
   
@@ -325,5 +351,6 @@ function iniciar() {
   // Exponer funciones para onclick
   window[`edit${entity}`] = edit;
   window[`delete${entity}`] = remove;
+  window[`cambioPWD`] = cambioPWD;
 
 }
