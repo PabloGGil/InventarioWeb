@@ -27,13 +27,17 @@ class Rutina{
 
     public function ListarTodos($idusr){
         try {
+            $usr="";
             $base=new BD();
+            if(isset($idusr))
+                $usr="and us.id=". $idusr;
+           
             $sql="SELECT pl.id, us.correo as usuario, ej.nombre, ej.grupo_muscular,repeticiones, series, comentarios, peso, fecha_inicio, fecha_fin 
                 FROM plan_usuario pl, ejercicios ej , usuarios us
-                WHERE pl.id_ejercicio=ej.id and us.id=pl.id_usuario and us.id=". $idusr;
+                WHERE pl.id_ejercicio=ej.id and us.id=pl.id_usuario " . $usr;
             // $resultado=$base->query("select * from joacosch.planes");
                 $resultado=$base->query($sql);
-            //  $this->log->log("data planes ","INFO",$resultado);
+                $this->log->log("sql ","INFO",$sql);
         
             return  $resultado;
         } catch (Exception $e) {

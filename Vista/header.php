@@ -123,6 +123,9 @@ if($ruta=="/Vista/registro.php" || $ruta=="/Vista/Login.php" || $ruta=="/Vista/A
                                 <a href="../Vista/AdminPlanes.php" class="dropdown-item">
                                     <i class="fas fa-calendar-alt"></i> Admin Planes
                                 </a>
+                                <a href="../Vista/AsignarRutina.php" class="dropdown-item">
+                                    <i class="fas fa-calendar-alt"></i> Admin Rutina
+                                </a>
                         <?php endif; ?>
                         
                         <div class="dropdown-divider"></div>
