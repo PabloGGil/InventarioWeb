@@ -1,3 +1,5 @@
 /tmp
 /Logs
 /Logs/*.log
+.env
+/vendor
