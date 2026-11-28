@@ -3,7 +3,7 @@ const NombreEntidad = "Estados";
 
 export const estadosConfig={
   entity: NombreEntidad,
-  fields: [ "id","nombre","descripcion"],
+  fields: [ "nombre","descripcion"],
   columnas: ["Nombre", "Descripcion" ],
   endpoints: {
     crear: "Estado/Crear",
@@ -12,15 +12,30 @@ export const estadosConfig={
     listar: "Estado/Listar",
     detalle: "Estado/Detalle"
   },
-  renderRow: (ej) => `
-    <tr data-${NombreEntidad}="${ej.nombre}" id="tr-${ej.id}">
-      <td>${ej.nombre}</td>
-      <td>${ej.descripcion}</td>
-      <td>
-        <button class="btn-detalle" onclick="detalleEstado(${ej.id})">Detalle</button>
-        <button class="btn-edit" onclick="editEstado(${ej.id})">Editar</button>
-        <button class="btn-delete" onclick="deleteEstado(${ej.id})">Eliminar</button>
-      </td>
-    </tr>
-  `
+  renderRow: (obj, entity) =>
+     `
+      <tr id="tr-${obj.id}" data-${entity}="${obj.nombre}">
+        
+        <td>
+          <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-2">
+            ${obj.nombre}
+          </span>
+        </td>
+        <td class="text-secondary">${obj.descripcion || '-'}</td>
+        <td class="text-end">
+          <div class="btn-group gap-1">
+            <button onclick="detalle${entity}(${obj.id})" class="btn btn-sm btn-outline-info rounded-2 d-inline-flex align-items-center gap-1" data-bs-target="#detailModal" title="Ver Detalle">
+              <i data-lucide="eye" style="width: 14px; height: 14px;"></i> Detalle
+            </button>
+            <button onclick="edit${entity}(${obj.id})" class="btn btn-sm btn-outline-warning rounded-2 d-inline-flex align-items-center gap-1" title="Editar">
+              <i data-lucide="edit-2" style="width: 14px; height: 14px;"></i> Editar
+            </button>
+            <button onclick="delete${entity}(${obj.id})" class="btn btn-sm btn-outline-danger rounded-2 d-inline-flex align-items-center gap-1" title="Eliminar">
+              <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i> Eliminar
+            </button>
+          </div>
+        </td>
+      </tr>
+    `
+  
 }

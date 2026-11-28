@@ -1,12 +1,23 @@
 <?php
 namespace App\Modelo\Entidades;
 use App\Modelo\Entidades;
-class TipoEquipo{
+use JsonSerializable;
+
+class TipoEquipo implements JsonSerializable{
     private int $idTipo;
     private string $nombre;
     private string $descripcion;
-    private Estados $estado;
-
+    // private Estados $estado;
+    private int $estado;
+ public function jsonSerialize(): mixed
+    {
+        return [
+            'id' => $this->idTipo,
+            'nombre' => $this->nombre,
+            'descripcion' => $this->descripcion,
+            'estado' => $this->estado,
+        ];
+    }
     //--- Getters -----
     public function getId() :int{
         return $this->idTipo;
@@ -17,7 +28,7 @@ class TipoEquipo{
     public function getDescripcion() :string{
         return $this->descripcion;
     }
-    public function getEstado() :Estados{
+    public function getEstado() :int{
         return $this->estado;
     }
 
@@ -28,10 +39,13 @@ class TipoEquipo{
     public function setNombre(string $nombre) :void{
         $this->nombre=$nombre;
     }
-    public function setDescripcion(string $descripcion) :void{
-        $this->descripcion=$descripcion;
+    public function setDescripcion(string $descripcion="") :void{
+        $this->descripcion= $descripcion==null ? "":$descripcion;
     }
-     public function setEstado(Estados $estado) :void{
+    //  public function setEstado(Estados $estado) :void{
+    //     $this->estado=$estado;
+    // }
+    public function setEstado(int $estado) :void{
         $this->estado=$estado;
     }
 

@@ -1,14 +1,15 @@
 <?php
 
 namespace App\Excepciones;
+use App\Excepciones\AppException;
 
-class ValidaException extends BsnException{
-    private array $_errores;
-    public function __construct(array $errores) {
-        $this->_errores = $errores;
-        parent::__construct('Errores de validacion de datos',['errores'=>$errores],422);
+class ValidaException extends AppException{
+    protected int $httpStatus=422;
+    protected string $codigoNegocio='ERROR_VALIDACION';
+
+    public function __construct(array $errores,string $mensaje='Errores de validacion') {
+        parent::__construct($mensaje, ['errores' => $errores], $this->httpStatus);;
     }
-    public function getErrores(): array{
-        return $this->_errores;
-    }
+
+    public function getErrores(): array{ return $this->contexto['errores'];}
 }

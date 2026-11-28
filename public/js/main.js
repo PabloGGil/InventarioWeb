@@ -1,38 +1,23 @@
 
 import { initAdmin }      from '/js/admin.js';
 import {estadosConfig}    from './Config/EstadosConfig.js';
-// import {ejerciciosConfig} from '../Config/EjerciciosConfig.js';
-// import {initPlanesModule} from './Modulos/ABMPlanes.js';
+import {tEquipoConfig}    from './Config/TequipoConfig.js';
 import { APP_ENV }        from './Config/ConfigEntorno.js';
 
-// const adminLink = document.getElementById('admin-menu');
-// const adminSubmenu = document.getElementById('admin-submenu');
-// const menuAdmin = document.getElementById('menu-admin');
-// if (!window.isAdmin) {
-//     adminLink.addEventListener('click', function(e) {
-//         e.preventDefault();
-//           alert('Acceso denegado, redirigiendo a login');
-//           window.location.href = '../Vista/Login.php';
-//         });
-    
-    
-//     // Ocultar submenú para no admins
-//     if (adminSubmenu) {
-      
-//         adminSubmenu.display = 'none';
-//     }
-// } else {
-//       menuAdmin.innerHTML=`<li><a href="../Vista/AdminUsuario.php" id="nav-list">Usuarios</a></li>
-//                         <li><a href="../Vista/AdminEjercicios.php" id="nav-list">Ejercicios</a></li>
-//                         <li><a href="../Vista/AdminPlanes.php" id="nav-list">Planes</a></li>`}
+
  
 
 document.addEventListener('DOMContentLoaded', () => {
 
 const path = window.location.pathname;
-console.log("----- PATH: " +path);
-initAdmin(estadosConfig);
-  // if (path.includes('Planes')) {
+// console.log("----- PATH: " +path);
+if (path.includes('Estados')) {
+  initAdmin(estadosConfig);
+}
+if (path.includes('Tequipo')) {
+  initAdmin(tEquipoConfig);
+}
+// if (path.includes('Planes')) {
   //   // Para entidades simples, usar setupCrud directamente
   //   console.log("-----  llamo a la inicializacion de Planes" +path);
   //   initPlanesModule();

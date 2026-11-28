@@ -19,7 +19,7 @@ abstract class RepoBase{
     /**
      * Obtiene todos 1000 primeros registros de la tabla.
      */
-    public function findAll(int $limite = 1000, int $offset = 0): Respuesta 
+    public function findAll(int $limite = 1000, int $offset = 0): array 
     {
         
         $sql = "SELECT * FROM {$this->tabla} LIMIT {$limite} OFFSET {$offset}";
@@ -27,10 +27,19 @@ abstract class RepoBase{
         $stmt->execute();
         
         $filas = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        $rta=new Respuesta(true,array_map(fn($fila) => $this->mapToEntity($fila), $filas),"","");
-        return $rta;
+        // $rta=new Respuesta(true,array_map(fn($fila) => $this->mapToEntity($fila), $filas),0,"");
+        $rta=array_map(fn($fila) => $this->mapToEntity($fila), $filas);
+        return $filas ? $rta : null ;
     }
 
+
+     public function BuscarPorNombre(string $nombre){
+        $sql = "SELECT count(*) FROM {$this->tabla} WHERE nombre = :nombre ";
+        $stmt = $this->db->prepare($sql);
+        $existe=$stmt->execute([':nombre' => $nombre]);    
+        $cantidad = (int) $stmt->fetchColumn();
+        return $cantidad >0;
+    }
     /**
      * Busca un registro por su ID primario.
      */
@@ -41,29 +50,37 @@ abstract class RepoBase{
         $stmt->execute([':id' => $id]);
 
         $fila = $stmt->fetch(PDO::FETCH_ASSOC);
-        // $rta=new Respuesta(true,$this->mapToEntity($fila),"","");
-        // $rta=false;
-        // if (!$fila){
+        
         return $fila ? $this->mapToEntity($fila):null;
-        // }
-        // return $rta;
+       
     }
 
     /**
      * Elimina un registro por su ID.
      */
-    public function delete(int $id): bool 
+    public function Eliminar(int $id): bool 
     {
-        $sql = "DELETE FROM {$this->tabla} WHERE {$this->primaryKey} = :id";
-        $stmt = $this->db->prepare($sql);
+        try{    
+            $sql = "DELETE FROM {$this->tabla} WHERE {$this->primaryKey} = :id";
+            $stmt = $this->db->prepare($sql);
 
-        return $stmt->execute([':id' => $id]);
+            return $stmt->execute([':id' => $id]);
+        }catch(\PDOException $e){
+             throw new BaseDatosException(
+                'Error al eliminar registro en {$this->tabla}',
+                [
+                    'tabla'=> $this->tabla,                    
+                    'sql_error'=> $e->getMessage()
+                ],
+                $e
+            );
+        }
     }
 
     /**
      * Crea un registro.
      */
-    public function create(array $data): int 
+    public function Agregar(array $data): int 
     {
        try{
             // 1. Obtener los nombres de las columnas
@@ -91,10 +108,40 @@ abstract class RepoBase{
             );
         }
        
-        // 4. Retornar el ID autogenerado
-        return (int) $this->db->lastInsertId();
+        return $this->db->lastInsertId();
     }
 
+    /**
+     * Actualiza un registro.
+     */
+    public function Actualizar(array $data): bool 
+    {
+       try{
+            
+            $id=$data['id'];
+            unset ($data['id']);
+            $placeholders="";
+            foreach ($data as $key => $value) {
+                $placeholders  = $placeholders . $key."=:".$key .",";
+            }
+            $placeholders=substr($placeholders, 0, -1);
+            
+            $sql = "UPDATE {$this->tabla} SET  {$placeholders} WHERE id={$id}";
+
+            $stmt = $this->db->prepare($sql);
+            return $stmt->execute($data);
+       }catch (\PDOException $e){
+            throw new BaseDatosException(
+                'Error Actualizando registro en {$this->tabla}',
+                [
+                    'tabla'=> $this->tabla,
+                    'data' => $data,
+                    'sql_error'=> $e->getMessage()
+                ],
+                $e
+            );
+        }
+    }
     /**
      * Método abstracto que cada repositorio específico implementa 
      * para convertir un array asociativo de la BD en su objeto Entidad.

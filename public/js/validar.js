@@ -3,7 +3,7 @@ import { PostData, getData } from './Api.js';
 import { usuarioConfig } from './Config/UsuariosConfig.js';
 
     const btnRegistro=document.getElementById('btn-registro');    
-    console.log(CryptoJS.AES.encrypt("canni", 'pp234').toString());
+    // console.log(CryptoJS.AES.encrypt("canni", 'pp234').toString());
 
     btnRegistro.addEventListener('click', async function(e) {
         const Usuario = document.getElementById('correo').value;

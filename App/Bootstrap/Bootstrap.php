@@ -7,6 +7,7 @@ use App\Modelo\Repositorios\RepoEstado;
 use App\Infra\Container\Container;
 use App\infra\Container\Dependencias;
 use App\Modelo\Servicios\ServicioEstado;
+use App\Bootstrap\ExceptionHandler;
 
 class Bootstrap {
     // private static array $services = [];
@@ -19,6 +20,8 @@ class Bootstrap {
     $config = require __DIR__ . '/../../App/Config/Config.php';
     // $configBase=$config['base'];
     // Registrar conexion BD
+    $exceptionHandler = new ExceptionHandler();
+    set_exception_handler([$exceptionHandler, 'handle']);
     $dep= new Dependencias($config);
     $dep->faran();
     // $dsn = "pgsql:host={$configBase['host']};port={$configBase['port']};dbname={$configBase['database']}";

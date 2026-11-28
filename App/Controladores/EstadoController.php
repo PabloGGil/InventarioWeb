@@ -1,15 +1,16 @@
 <?php
-// $path_cli=__DIR__.'/../';
-// include_once($path_cli."Sistema/Respuesta.php");
-// include_once($path_cli."Modelo/Ejercicios.php");
-// include_once($path_cli."Sistema/logger.php");
+
 namespace App\Controladores;
+
+use App\Excepciones\NoEncontradoException;
 use App\Infra\logger;
+use App\Bootstrap\ExceptionHandler;;
 use App\Infra\Respuesta;
 use App\Modelo\Servicios\ServicioEstado;
 use APP\Infra\Container\Container;
+use Exception;
 
-class EstadoController{
+class EstadoController {
     private $log;
     private $container;
     private $servicioEstado;
@@ -23,52 +24,58 @@ class EstadoController{
     }
     //Listar Todos los ejercicios
     public function Listar(){
-        // $container=Container::getInstance();
-        $servEstado=
+        // try{
         $ret = $this->servicioEstado->ObtenerCatalogo();
-        $this->log->log("data ejercicio controller","INFO",$ret);
-        if(!$ret->success){
-            $this->log->error("No se pudo listar el Ejercicio.",$ret);
-            $ret=new Respuesta(false, null, "DB_ERROR", "No se pudo listar el Ejercicio.");        
-        } 
-        // $ret=new Respuesta(false, null, "DB_ERROR", "No se pudo guardar el Ejercicio.");
+        // $this->log->log("data estado controller","INFO",$ret);
+        // if(!$ret->success){
+        //     $this->log->error("No se pudo listar el Ejercicio.",$ret);
+        //     $ret=new Respuesta(false, null, "DB_ERROR", "No se pudo listar el estado.");        
+        // } 
+        
         return $ret;
+        // }catch(\Exception $e){
+        //     $ret=new Respuesta(false, null, $e->getCode(), $e->getMessage());
+        // }
     }
     //Muestra un estado por ID
     public function Ver($id){
-        // $servEstado=$this->container->get('servicioEstado');
-        $ret = $this->servicioEstado->ObtenerEstado(intval($id));
-        $this->log->log("data Estado controller","INFO",$ret);
-        if($ret==null){
-            $this->log->error("No se pudo listar el estado.",$ret);
-            $ret=new Respuesta(false, null, "DB_ERROR", "No se pudo listar el Ejercicio.");        
-        } 
-        // $ret=new Respuesta(false, null, "DB_ERROR", "No se pudo guardar el Ejercicio.");
-        return $ret;
+        
+        //  try {
+            $ret = $this->servicioEstado->ObtenerTequipo(intval($id));
+            $this->log->log("data estado controller", "INFO", $ret);
 
+            // return new Respuesta(true, $ret, "OK", "Estado obtenido.");
+            return $ret;
+
+        // } catch (NoEncontradoException $e) {
+        //     // 👇 Dejamos subir al Router (él mapea a 404)
+        //     throw $e;
+        // } catch (\Throwable $e) {
+        //     $this->log->error("Error en Ver: " . $e->getMessage());
+        //     throw $e;
+        // }
     }
-
    
     public function Crear(array $data){
-        $this->servicioEstado->RegistrarEstado($data);
-    // $ejercicio=new Ejercicios();
-        // unset($data['q']);
-        // $ret = $ejercicio->Crear($data);
-        // return $ret;
+    // try{
+            unset($data['id']);
+            
+            $rta=$this->servicioEstado->RegistrarTequipo($data);
+            return $rta;
+   
+        
     }
 
     public function Actualizar( array $data){
-        // $ejercicio=new Ejercicios();
-        // unset($data['q']);
-        // $ret = $ejercicio->Actualizar($data);
-        // return $ret;
+        // try{
+            $ret = $this->servicioEstado->ActualizarTequipo($data);
+            return $ret;
+
     }
 
     public function Eliminar( $id){
-        // $ejercicio=new Ejercicios();
-       
-        // $ret = $ejercicio->Eliminar(['id'=>$id]);
-        // return $ret;
+        $ret = $this->servicioEstado->DarDeBajaTequipo($id);
+        return $ret;
     }
 
    

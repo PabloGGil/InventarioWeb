@@ -1,8 +1,9 @@
 <?php
 namespace App\Modelo\Repositorios;
-use App\Modelo\Entidade\TipoEquipo;
+use App\Modelo\Entidades\TipoEquipo;
+
 class RepoTipoEquipo extends RepoBase{
-   protected string $tabla='tipo_equipo';
+   protected string $tabla='schinv.tipo_equipo';
    protected string $primaryKey = 'id_tipo';
     
     /**
@@ -11,11 +12,14 @@ class RepoTipoEquipo extends RepoBase{
     protected function mapToEntity(array $data): TipoEquipo 
     {
         $producto = new TipoEquipo();
-        $producto->setId($data['idTipo']);
+        $producto->setId($data['id_tipo']);
         $producto->setNombre($data['nombre']);
+        if($data['descripcion']==null) $data['descripcion']="";
         $producto->setDescripcion($data['descripcion']);
         $producto->setEstado($data['estado']);
         
         return $producto;
     }
+
+   
 }

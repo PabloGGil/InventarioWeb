@@ -6,7 +6,7 @@ class Logger {
     private string $log_file;
     private bool $enabled;  
  	
-    public function __construct($log_file = 'app.log', $path='Logs', $enabled = true) {
+    public function __construct($log_file = 'app.log', $path='Logs', $enabled = true, bool $debug = false) {
         // $config = require __DIR__ . '/../../App/Config/Config.php';    
         // $configLog= $config['log'];
         // var_dump ($config);

@@ -22,6 +22,12 @@ class RepoEstado extends RepoBase{
         return $estado;
     }
 
-    
+    // public function BuscarPorNombre(string $nombre){
+    //     $sql = "SELECT count(*) FROM {$this->tabla} WHERE nombre = :nombre ";
+    //     $stmt = $this->db->prepare($sql);
+    //     $existe=$stmt->execute([':nombre' => $nombre]);    
+    //     $cantidad = (int) $stmt->fetchColumn();
+    //     return $cantidad >0;
+    // }
     
 }
